@@ -1,29 +1,49 @@
 import type { Dinosaur } from './types/Dinosaur';
 import { DinoCard } from './components/DinoCard';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 // Temporary Mock Data with high-quality images
 const DINO_DATA: Dinosaur[] = [
-    {
-        id: 1,
-        name: 'Tyrannosaurus Rex',
-        diet: 'Carnivore',
-        period: 'Cretaceous',
-        length: '12m',
-        description: 'The king of dinosaurs, famous for its massive skull and powerful bite.',
-        image: 'https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&q=80&w=800'
-    },
-    {
-        id: 2,
-        name: 'Triceratops',
-        diet: 'Herbivore',
-        period: 'Cretaceous',
-        length: '9m',
-        description: 'A massive three-horned dinosaur with a large bony frill.',
-        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=800'
-    }
+    
 ];
 
 function App() {
+
+  const [dinos, setDinos] = useState<Dinosaur[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchDinos = async () => {
+        try {
+            setLoading(true);
+            // Using a public Dinosaur API or a Mock API for this example
+            const response = await fetch('https://dinosaur-facts-api.shultzlab.com/dinosaurs');
+            
+            if (!response.ok) throw new Error('Failed to fetch the giants!');
+            
+            const data = await response.json();
+            
+            // Map the API data to our TypeScript interface
+            const formattedData = data.slice(0, 12).map((item: any, index: number) => ({
+                id: index,
+                name: item.name,
+                description: item.description || "A mysterious creature from the past.",
+                diet: index % 2 === 0 ? 'Herbivore' : 'Carnivore', // Mocking diet if API lacks it
+                period: 'Jurassic',
+                length: 'Unknown',
+                image: `https://images.unsplash.com/photo-1559181567-c3190ca9959b?sig=${index}` // Dynamic blue-ish images
+            }));
+
+            setDinos(formattedData);
+        } catch (err: any) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    fetchDinos();
+}, []);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDiet, setSelectedDiet] = useState<string | null>(null);
@@ -34,6 +54,7 @@ function App() {
     return matchesSearch && matchesDiet;
   });
   return (
+    
     <div className="min-h-screen p-5" style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)' }}>
       <header className="text-center mb-8">
         <h1 className="text-white text-5xl font-bold mb-2">Prehistoria</h1>
@@ -68,6 +89,18 @@ function App() {
         ))}
     </div>
 </div>
+{loading && (
+    <div className="text-center text-white mt-8">
+        <i className="pi pi-spin pi-spinner text-4xl mb-3"></i>
+        <p className="text-xl animate-pulse">Unearthing fossils... please wait.</p>
+    </div>
+)}
+
+{error && (
+    <div className="bg-red-100 border-left-4 border-red-500 p-4 mx-auto max-w-20rem border-round">
+        <p className="text-red-700 m-0">Error: {error}</p>
+    </div>
+)}
       <div className="flex flex-wrap justify-content-center gap-5">
        {filteredDinos.map(dino => (
         <DinoCard key={dino.id} dino={dino} />
@@ -81,6 +114,7 @@ function App() {
       </div>
     </div>
   );
+  
 }
 
 export default App;
