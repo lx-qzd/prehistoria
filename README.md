@@ -19,55 +19,79 @@ If you are developing a production application, we recommend updating the config
 export default defineConfig([
   globalIgnores(['dist']),
   {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    **Prehistoria — The Explorer’s Vault**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+    - **What:** A modern, card-based "Dino-pedia" showcasing dinosaurs with images, search, and filtering. Built with React + TypeScript, Tailwind CSS, and Vite.
+    - **Why:** Visual, media-rich demo for portfolios that demonstrates fetching external data, responsive layouts, and polished UI components.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    **Features**
+    - Search by name and filter by diet (Herbivore / Carnivore).
+    - Responsive card grid (1–4 columns depending on screen size).
+    - Clean, minimalist card UI using `lucide-react` icons.
+    - External API fetching with loading/error states and local mock data fallback.
+    - Image fallback and subtle hover/interaction states.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+    **Tech**
+    - Frontend: React + TypeScript
+    - Styling: Tailwind CSS (configured via PostCSS)
+    - Bundler: Vite
+    - Icons: `lucide-react`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    **Key Files**
+    - Main app: [src/App.tsx](src/App.tsx)
+    - Card component: [src/components/DinoCard.tsx](src/components/DinoCard.tsx)
+    - Local mock data: [src/data/dinoData.ts](src/data/dinoData.ts)
+    - Types: [src/types/Dinosaur.ts](src/types/Dinosaur.ts)
+    - Global styles / Tailwind: [src/index.css](src/index.css)
+    - Tailwind config: [tailwind.config.js](tailwind.config.js)
+    - PostCSS config: [postcss.config.js](postcss.config.js)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+    **Getting Started**
+    1. Install dependencies:
+
+    ```bash
+    npm install
+    ```
+
+    2. Run the development server:
+
+    ```bash
+    npm run dev
+    ```
+
+    3. Build for production:
+
+    ```bash
+    npm run build
+    ```
+
+    4. Preview production build locally:
+
+    ```bash
+    npm run preview
+    ```
+
+    **Notes & Troubleshooting**
+    - Node / Vite compatibility: Vite requires a modern Node.js version. If you see an error about `crypto.hash` or Node engine warnings, either:
+      - Upgrade Node to a supported release (recommend Node >= 20.19 or latest LTS), or
+      - Use the project's current Vite version (the repo may use a Vite v5 fallback for older Node installs).
+
+    - Tailwind: The project uses the PostCSS plugin integration for Tailwind. If you see PostCSS/Tailwind errors, ensure `@tailwindcss/postcss` is installed and `postcss.config.js` points to it.
+
+    - API source: Live data comes from `https://dinosaur-facts-api.shultzlab.com/dinosaurs`. To switch to local mock data, edit `src/App.tsx` or update the array in `src/data/dinoData.ts`.
+
+    **Development tips**
+    - Add more dinosaurs in `src/data/dinoData.ts` following the `Dinosaur` interface in `src/types/Dinosaur.ts`.
+    - To add a detail view, implement a modal or route and pass the selected `Dinosaur` object from the card.
+    - For production images, replace Unsplash placeholders with curated assets or a CDN.
+
+    **Next ideas**
+    - Add pagination / infinite scroll for large datasets
+    - Add persistent favorites (localStorage)
+    - Add a detail page with maps/timelines for each dinosaur
+
+    **License**
+    - This repository contains demo content and images from Unsplash. Check Unsplash usage rules if you change images for production.
+
+    ---
+    If you want, I can also add a quick `README` badge, a short demo GIF, or set up an example GitHub Pages preview workflow. Which would you like next?
